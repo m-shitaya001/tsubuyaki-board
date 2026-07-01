@@ -14,6 +14,10 @@
     </nav>
 
     <form th:action="@{/posts}" th:object="${postForm}" method="post">
+        <input type="hidden"
+               th:if="${_csrf != null}"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
         <div>
             <label for="author">投稿者</label>
             <input type="text" id="author" th:field="*{author}" maxlength="30" required>
